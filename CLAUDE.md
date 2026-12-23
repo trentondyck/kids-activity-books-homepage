@@ -11,4 +11,6 @@
 - Before pushing a layout change, check it at desktop and phone widths with Playwright's headless Chromium:
   `~/.cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell --no-sandbox --hide-scrollbars --window-size=390,2400 --virtual-time-budget=8000 --screenshot=/tmp/x.png file://$PWD/index.html`
 - Adding a book: add an `<article class="book">` block to `index.html`, a `<slug>/index.html` page (copy an existing one: title, description, canonical, og tags, JSON-LD), its URL in `sitemap.xml`, and a link in the other books' "More in the series". Update the hero fan if it should be shown there.
+- The hero cover fan is driven by `fan.js` (drag/swipe, click, ←/→, dots, hint, 5 s auto-advance, reduced-motion aware).
+  It sets `--x/--y/--r/--k/--side` on each `.fan a`; the CSS `nth-child` defaults are the no-JS layout. Dot colours are inline `--c` on the buttons.
 - When a page changes, update its `lastmod` in `sitemap.xml`. Styles for all pages are in `style.css`.

@@ -65,10 +65,17 @@
         <a class="btn alt" href="#why">Why parents love them</a>
       </div>
     </div>
-    <div class="fan" aria-hidden="true">
-      <img src="img/cover-1-little-learners.webp" alt="" width="900" height="1165">
-      <img src="img/cover-2-little-village.webp" alt="" width="900" height="1165">
-      <img src="img/cover-3-little-thinkers.webp" alt="" width="900" height="1165">
+    <div class="fan-wrap">
+      <div class="fan" role="group" aria-roledescription="carousel" aria-label="Our books. Use the left and right arrow keys to flip through them.">
+        <a href="little-learners/" draggable="false"><img src="img/cover-1-little-learners.webp" alt="Little Learners Dot Markers Activity Book" width="900" height="1165" draggable="false"></a>
+        <a href="little-village/" draggable="false"><img src="img/cover-2-little-village.webp" alt="Little Village Dot Markers Activity Book" width="900" height="1165" draggable="false"></a>
+        <a href="little-thinkers/" draggable="false"><img src="img/cover-3-little-thinkers.webp" alt="Little Thinkers Dot Markers Activity Book" width="900" height="1165" draggable="false"></a>
+      </div>
+      <div class="fan-dots" hidden>
+        <button type="button" style="--c:#2bb3c9" aria-label="Show Little Learners"></button>
+        <button type="button" style="--c:#5cc23a" aria-label="Show Little Village"></button>
+        <button type="button" style="--c:#8e6cf0" aria-label="Show Little Thinkers"></button>
+      </div>
     </div>
   </div>
 </header>
@@ -194,5 +201,6 @@
 </footer>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 <script src="store.js"></script>
+<script src="fan.js"></script>
 </body>
 </html>
