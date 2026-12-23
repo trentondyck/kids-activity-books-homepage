@@ -2,7 +2,7 @@
 
 The public website for JJ Doodle Press, published with GitHub Pages from `main` (root).
 
-Live: https://trentondyck.github.io/kids-activity-books-homepage/
+Live: https://jjdoodle.ca/ (custom domain set by `CNAME`; DNS is on Cloudflare and must stay "DNS only", not proxied)
 
 - `index.html` contains the whole site (one page with inline CSS and no build step).
 - `img/` holds the covers, sample pages and logo. They are made in the private book repo
