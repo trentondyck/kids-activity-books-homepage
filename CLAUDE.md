@@ -14,3 +14,5 @@
 - The hero cover fan is driven by `fan.js` (drag/swipe, click, ←/→, dots, hint, 5 s auto-advance, reduced-motion aware).
   It sets `--x/--y/--r/--k/--side` on each `.fan a`; the CSS `nth-child` defaults are the no-JS layout. Dot colours are inline `--c` on the buttons.
 - When a page changes, update its `lastmod` in `sitemap.xml`. Styles for all pages are in `style.css`.
+- GitHub Pages lets browsers cache files for 10 minutes, so new HTML can load with an old `style.css` and break the layout.
+  Whenever `style.css`, `store.js` or `fan.js` changes, bump the `?v=` on every link to it in all four `index.html` files.
