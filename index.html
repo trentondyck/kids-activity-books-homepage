@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JJ Doodle Press: dot marker activity books for little hands</title>
+<meta name="description" content="Bright, screen-free dot marker activity books for toddlers and preschoolers: letters, numbers, shapes, jobs and places, one dot at a time.">
+<meta property="og:title" content="JJ Doodle Press">
+<meta property="og:description" content="Fun activity books for little hands and big imaginations.">
+<meta property="og:image" content="img/cover-1-little-learners.webp">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2B2D52;
+    --ink: #3a3c63;
+    --cream: #FFF8E7;
+    --sky: #E8F6FF;
+    --coral: #FF5A6E; --blue: #3DB7F4; --green: #4CC764;
+    --orange: #FF9F1C; --purple: #A66CFF; --yellow: #FFD23F; --pink: #FF7EB6;
+    --card: #ffffff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--cream);
+    font: 500 18px/1.6 Nunito, system-ui, sans-serif;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: Sniglet, Nunito, sans-serif; color: var(--navy); line-height: 1.15; margin: 0 0 .4em; }
+  h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; text-align: center; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; position: relative; }
+  .lead { text-align: center; max-width: 640px; margin: 0 auto 40px; font-size: 19px; }
+
+  /* confetti dots behind the hero and books */
+  .dots {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle, rgba(255,90,110,.25) 9px, transparent 10px),
+      radial-gradient(circle, rgba(61,183,244,.25) 7px, transparent 8px),
+      radial-gradient(circle, rgba(76,199,100,.25) 8px, transparent 9px),
+      radial-gradient(circle, rgba(166,108,255,.22) 6px, transparent 7px),
+      radial-gradient(circle, rgba(255,210,63,.35) 9px, transparent 10px);
+    background-size: 230px 210px, 170px 190px, 260px 240px, 150px 170px, 310px 280px;
+    background-position: 10px 20px, 90px 120px, 160px 40px, 40px 150px, 220px 200px;
+  }
+
+  /* header */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,248,231,.92); backdrop-filter: blur(8px); border-bottom: 2px solid rgba(43,45,82,.08); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  nav .brand img { height: 52px; width: auto; }
+  nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; font-weight: 800; }
+  nav ul a { text-decoration: none; color: var(--navy); }
+  nav ul a:hover { color: var(--coral); }
+
+  /* hero */
+  .hero { padding: 64px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; }
+  .hero h1 .pop { color: var(--coral); }
+  .hero p { font-size: 20px; max-width: 520px; }
+  .btn {
+    display: inline-block; font: 800 18px Nunito, sans-serif; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 28px; border-radius: 999px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.18); transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0,0,0,.18); }
+  .btn.alt { background: #fff; color: var(--navy); box-shadow: 0 5px 0 rgba(43,45,82,.18); }
+  .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+  .fan { position: relative; height: 470px; }
+  .fan img {
+    position: absolute; width: 58%; border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(43,45,82,.25); transition: transform .3s;
+  }
+  .fan img:nth-child(1) { left: 0;   top: 40px; transform: rotate(-9deg); }
+  .fan img:nth-child(2) { left: 21%; top: 0;    transform: rotate(0deg); z-index: 2; }
+  .fan img:nth-child(3) { left: 42%; top: 40px; transform: rotate(9deg); }
+  .fan:hover img:nth-child(1) { transform: rotate(-13deg) translateX(-14px); }
+  .fan:hover img:nth-child(3) { transform: rotate(13deg) translateX(14px); }
+
+  /* features */
+  .features { background: #fff; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature { background: var(--cream); border-radius: var(--radius); padding: 30px 26px; text-align: center; }
+  .feature .ico {
+    width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 14px;
+    display: grid; place-items: center; font: 800 30px Sniglet, sans-serif; color: #fff;
+    border: 5px solid var(--navy);
+  }
+  .feature h3 { font-size: 24px; }
+  .feature p { margin: 0; }
+
+  /* books */
+  .book {
+    display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: center;
+    background: var(--card); border-radius: 28px; padding: 34px; margin-bottom: 34px;
+    box-shadow: 0 10px 0 rgba(43,45,82,.07);
+  }
+  .book:nth-child(even) { grid-template-columns: 1fr 320px; }
+  .book:nth-child(even) .cover { order: 2; }
+  .book .cover img { border-radius: 12px; box-shadow: 0 14px 30px rgba(43,45,82,.22); }
+  .book h3 { font-size: clamp(26px, 3.4vw, 34px); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+  .tag { font-weight: 800; font-size: 15px; color: #fff; padding: 4px 14px; border-radius: 999px; }
+  .age { background: var(--yellow); color: var(--navy); }
+  .peek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
+  .peek img { border-radius: 10px; border: 2px solid #eee; background: #fff; aspect-ratio: 612/792; object-fit: cover; }
+
+  /* about / contact */
+  .about { background: var(--sky); }
+  .about .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; max-width: 900px; }
+  .about h2 { text-align: left; }
+  footer { background: var(--navy); color: #cfd2f0; text-align: center; padding: 36px 20px; font-size: 15px; }
+  footer img { height: 64px; margin: 0 auto 10px; background: #fff; border-radius: 50%; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero .wrap, .about .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero p { margin: 0 auto; }
+    .hero .btns { justify-content: center; }
+    .fan { height: 360px; max-width: 420px; margin: 0 auto; width: 100%; }
+    .grid3 { grid-template-columns: 1fr; }
+    .book, .book:nth-child(even) { grid-template-columns: 1fr; padding: 24px 20px; text-align: center; }
+    .book:nth-child(even) .cover { order: 0; }
+    .book .cover { max-width: 280px; margin: 0 auto; }
+    .tags { justify-content: center; }
+    .about h2 { text-align: center; }
+    .about img { max-width: 160px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-horizontal.png" alt="JJ Doodle Press" width="640" height="289"></a>
+    <ul>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#why">Why parents love them</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero dots" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Learning through play, <span class="pop">one dot at a time.</span></h1>
+      <p>Bright, screen-free activity books for toddlers and preschoolers. Big pictures, simple
+        instructions and just the right amount of challenge help little learners build early
+        skills while having fun.</p>
+      <div class="btns">
+        <a class="btn" href="#books">See our books</a>
+        <a class="btn alt" href="#why">Why parents love them</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="img/cover-1-little-learners.webp" alt="" width="900" height="1165">
+      <img src="img/cover-2-little-village.webp" alt="" width="900" height="1165">
+      <img src="img/cover-3-little-thinkers.webp" alt="" width="900" height="1165">
+    </div>
+  </div>
+</header>
+
+<section class="features" id="why">
+  <div class="wrap">
+    <h2>Why parents love them</h2>
+    <p class="lead">Made for little hands, and for the grown-ups who sit beside them.</p>
+    <div class="grid3">
+      <div class="feature">
+        <div class="ico" style="background:var(--coral)">1</div>
+        <h3>One picture per page</h3>
+        <p>Every activity has its own single-sided page, so ink that soaks through lands on a blank back.</p>
+      </div>
+      <div class="feature">
+        <div class="ico" style="background:var(--blue)">✋</div>
+        <h3>Made for little hands</h3>
+        <p>Big shapes and clear lines, ready for dot markers, crayons or stickers.</p>
+      </div>
+      <div class="feature">
+        <div class="ico" style="background:var(--green)">★</div>
+        <h3>Learn while playing</h3>
+        <p>Letters, numbers, shapes, jobs and places, plus mazes and mystery pictures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dots" id="books">
+  <div class="wrap">
+    <h2>Our books</h2>
+    <p class="lead">The Dot Markers Activity Book series: 70+ activities in every book.</p>
+
+    <article class="book">
+      <div class="cover"><img src="img/cover-1-little-learners.webp" alt="Little Learners Dot Markers Activity Book cover" width="900" height="1165" loading="lazy"></div>
+      <div>
+        <h3>Little Learners</h3>
+        <div class="tags">
+          <span class="tag age">Ages 2+</span>
+          <span class="tag" style="background:var(--coral)">Letters</span>
+          <span class="tag" style="background:var(--blue)">Numbers</span>
+          <span class="tag" style="background:var(--green)">Words</span>
+          <span class="tag" style="background:var(--purple)">Games</span>
+        </div>
+        <p>Dot the letters A to Z, numbers 1 to 10 and first words like <em>fox</em>, <em>bus</em>
+          and <em>owl</em>, plus dot-the-path puzzles and mystery pictures.</p>
+        <div class="peek">
+          <img src="img/sample-1-little-learners-3.webp" alt="A for ant page, dotted in" loading="lazy">
+          <img src="img/sample-1-little-learners-65.webp" alt="bus word page, dotted in" loading="lazy">
+          <img src="img/sample-1-little-learners-33.webp" alt="Dot the path game page" loading="lazy">
+        </div>
+        <a class="btn" href="https://www.amazon.com/s?k=Little+Learners+Dot+Markers+Activity+Book+JJ+Doodle+Press&amp;i=stripbooks" rel="noopener">Find it on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <div class="cover"><img src="img/cover-2-little-village.webp" alt="Little Village Dot Markers Activity Book cover" width="900" height="1165" loading="lazy"></div>
+      <div>
+        <h3>Little Village</h3>
+        <div class="tags">
+          <span class="tag age">Ages 2+</span>
+          <span class="tag" style="background:var(--coral)">Jobs</span>
+          <span class="tag" style="background:var(--blue)">Buildings</span>
+          <span class="tag" style="background:var(--green)">Places</span>
+          <span class="tag" style="background:var(--purple)">Games</span>
+        </div>
+        <p>Meet the doctor, the chef and the firefighter, and visit the school, the park and the
+          bakery. Mazes, counting pages and mystery pictures too.</p>
+        <div class="peek">
+          <img src="img/sample-2-little-village-21.webp" alt="Firefighter page, dotted in" loading="lazy">
+          <img src="img/sample-2-little-village-51.webp" alt="Bakery page, dotted in" loading="lazy">
+          <img src="img/sample-2-little-village-115.webp" alt="Park page, dotted in" loading="lazy">
+        </div>
+        <a class="btn" href="https://www.amazon.com/s?k=Little+Village+Dot+Markers+Activity+Book+JJ+Doodle+Press&amp;i=stripbooks" rel="noopener">Find it on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <div class="cover"><img src="img/cover-3-little-thinkers.webp" alt="Little Thinkers Dot Markers Activity Book cover" width="900" height="1165" loading="lazy"></div>
+      <div>
+        <h3>Little Thinkers</h3>
+        <div class="tags">
+          <span class="tag age">Ages 3+</span>
+          <span class="tag" style="background:var(--coral)">Shapes</span>
+          <span class="tag" style="background:var(--blue)">Tracing</span>
+          <span class="tag" style="background:var(--green)">Sizes</span>
+          <span class="tag" style="background:var(--purple)">Positions</span>
+        </div>
+        <p>Trace and dot shapes, then explore big and little, above and below, in and out.</p>
+        <div class="peek">
+          <img src="img/sample-3-little-thinkers-5.webp" alt="Circle tracing page, dotted in" loading="lazy">
+          <img src="img/sample-3-little-thinkers-67.webp" alt="Shape rocket page, dotted in" loading="lazy">
+          <img src="img/sample-3-little-thinkers-91.webp" alt="Shape house page, dotted in" loading="lazy">
+        </div>
+        <a class="btn" href="https://www.amazon.com/s?k=Little+Thinkers+Dot+Markers+Activity+Book+JJ+Doodle+Press&amp;i=stripbooks" rel="noopener">Find it on Amazon</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="img/favicon.png" alt="JJ Doodle Press badge" width="512" height="512" loading="lazy">
+    <div>
+      <h2>About JJ Doodle Press</h2>
+      <p>JJ Doodle Press creates fun, screen-free activity books that help little learners grow
+        through play. Each book is designed with big, clear pictures and just the right amount of
+        challenge, so kids feel proud of every page they finish.</p>
+      <p>We're always working on something new, and more books are on the way.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/badge-160.png" alt="" width="160" height="160">
+  <div>© <span id="y">2026</span> JJ Doodle Press · Fun activity books for little hands and big imaginations</div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
