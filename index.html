@@ -71,6 +71,8 @@
     box-shadow: 0 5px 0 rgba(0,0,0,.18); transition: transform .12s, box-shadow .12s;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0,0,0,.18); }
+  .btn.soon { background: transparent; color: var(--navy); border: 3px dashed var(--navy); box-shadow: none; padding: 11px 25px; cursor: default; }
+  .btn.soon:hover { transform: none; box-shadow: none; }
   .btn.alt { background: #fff; color: var(--navy); box-shadow: 0 5px 0 rgba(43,45,82,.18); }
   .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
   .fan { position: relative; height: 470px; }
@@ -246,6 +248,7 @@
       <div>
         <h3>Little Thinkers</h3>
         <div class="tags">
+          <span class="tag" style="background:var(--navy)">Coming soon</span>
           <span class="tag age">Ages 3+</span>
           <span class="tag" style="background:var(--coral)">Shapes</span>
           <span class="tag" style="background:var(--blue)">Tracing</span>
@@ -258,7 +261,7 @@
           <img src="img/sample-3-little-thinkers-67.webp" alt="Shape rocket page, dotted in" loading="lazy">
           <img src="img/sample-3-little-thinkers-91.webp" alt="Shape house page, dotted in" loading="lazy">
         </div>
-        <a class="btn" href="https://www.amazon.com/s?k=Little+Thinkers+Dot+Markers+Activity+Book+JJ+Doodle+Press&amp;i=stripbooks" rel="noopener">Find it on Amazon</a>
+        <span class="btn soon">Coming soon to Amazon</span>
       </div>
     </article>
   </div>
