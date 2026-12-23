@@ -5,8 +5,9 @@
 - The book sources, final PDFs and brand files live in the private repo `~/claude-projects/kids-activity-books`.
   The site pictures are generated there (`cd src && python3 web_assets.py` → `marketing/web/`) and copied into `img/`.
   Covers and samples are WebP (`cwebp -q 82`); the logo and favicon are PNG. SVG logos are not used because they need the Sniglet font installed.
-- Amazon buttons currently point to Amazon **search** URLs. Replace them with `https://www.amazon.com/dp/<ASIN>` once the ASINs are known.
+- Amazon buttons use `https://www.amazon.com/dp/<ASIN>`; the ASINs are in the private repo's README. Little Thinkers has none yet, so it says "Coming soon".
 - There is no contact section yet. Add one only with an email address the owner gives you.
 - Before pushing a layout change, check it at desktop and phone widths with Playwright's headless Chromium:
   `~/.cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell --no-sandbox --hide-scrollbars --window-size=390,2400 --virtual-time-budget=8000 --screenshot=/tmp/x.png file://$PWD/index.html`
-- Adding a book: add an `<article class="book">` block (cover + 3 sample pages + tags + Amazon button), and update the hero fan if it should be shown there.
+- Adding a book: add an `<article class="book">` block to `index.html`, a `<slug>/index.html` page (copy an existing one: title, description, canonical, og tags, JSON-LD), its URL in `sitemap.xml`, and a link in the other books' "More in the series". Update the hero fan if it should be shown there.
+- When a page changes, update its `lastmod` in `sitemap.xml`. Styles for all pages are in `style.css`.
