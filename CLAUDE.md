@@ -6,6 +6,7 @@
   The site pictures are generated there (`cd src && python3 web_assets.py` → `marketing/web/`) and copied into `img/`.
   Covers and samples are WebP (`cwebp -q 82`); the logo and favicon are PNG. SVG logos are not used because they need the Sniglet font installed.
 - Amazon buttons use `https://www.amazon.com/dp/<ASIN>`; the ASINs are in the private repo's README. Little Thinkers has none yet, so it says "Coming soon".
+  `store.js` swaps the main button to Amazon.ca for visitors whose time zone is Canadian; the other store is always shown as a second link (`a.buy` and `a.other-store`).
 - There is no contact section yet. Add one only with an email address the owner gives you.
 - Before pushing a layout change, check it at desktop and phone widths with Playwright's headless Chromium:
   `~/.cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell --no-sandbox --hide-scrollbars --window-size=390,2400 --virtual-time-budget=8000 --screenshot=/tmp/x.png file://$PWD/index.html`
